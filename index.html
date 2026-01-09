@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Curral EC | Disciplina, Identidade e Futuro</title>
+    <meta name="description" content="Página oficial do Curral EC. Formação de atletas, competitividade e impacto social.">
+    <meta property="og:title" content="Curral EC | Oficial">
+    <meta property="og:image" content="Imagemdefundo.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --accent: #ffd400;
+            --bg-dark: #050b1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, Arial, sans-serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: #eaf0ff; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+        }
+
+        /* --- FUNDO ANIMADO --- */
+        .bg-wrapper { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+        .bg-animation {
+            width: 115%; height: 115%;
+            background: linear-gradient(rgba(5, 11, 26, 0.75), rgba(5, 11, 26, 0.9)),
+                        url('Imagemdefundo.png') center/cover no-repeat;
+            position: absolute; top: -7%; left: -7%;
+            animation: kenburns 25s infinite alternate ease-in-out;
+        }
+        @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        /* LOADER */
+        #loader { position: fixed; inset: 0; background: var(--bg-dark); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: 0.6s; }
+        .loader-core { width: 50px; height: 50px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.1); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        nav { 
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); 
+            backdrop-filter: blur(15px); background: rgba(10, 20, 50, 0.6); 
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50px; 
+            padding: 10px 30px; z-index: 100; font-weight: bold;
+        }
+
+        /* HEADER COM ESCUDO E CONTORNO BRANCO */
+        header { 
+            height: 100vh; display: flex; align-items: center; justify-content: center; 
+            text-align: center; padding: 20px; 
+        }
+        .header-content { display: flex; flex-direction: column; align-items: center; }
+        
+        .logo-container {
+            width: 160px; height: 160px;
+            margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .main-logo { 
+            width: 100%; height: auto; z-index: 2;
+            /* CONTORNO BRANCO LEVE (Stroke/Glow) */
+            filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px rgba(255,255,255,0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        header h1 { 
+            font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 900; 
+            background: linear-gradient(90deg, #fff, var(--accent)); 
+            -webkit-background-clip: text; color: transparent; 
+            text-transform: uppercase; line-height: 1.1;
+        }
+        header p { font-size: 1rem; letter-spacing: 4px; opacity: 0.8; margin-top: 10px; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        /* SEÇÕES */
+        section { padding: 40px 20px; max-width: 850px; margin: auto; }
+
+        .accordion { 
+            width: 100%; display: flex; align-items: center; gap: 15px; 
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 16px; padding: 22px; margin-bottom: 12px; 
+            font-size: 1.1rem; color: #fff; cursor: pointer; transition: 0.3s; 
+        }
+        .accordion:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--accent); }
+
+        .panel { max-height: 0; overflow: hidden; transition: all 0.5s ease; opacity: 0; }
+        .panel.open { opacity: 1; margin-bottom: 25px; }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.04); border-radius: 16px; 
+            padding: 25px; border: 1px solid rgba(255, 255, 255, 0.05); 
+        }
+
+        .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .social-btn { 
+            padding: 15px; border-radius: 12px; text-decoration: none; 
+            font-weight: 700; color: #fff; text-align: center; 
+            transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; 
+        }
+        .social-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        
+        .insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc23b6, #bc1888); }
+        .whats { background: #25D366; }
+        .yt { background: #FF0000; }
+        .recruit { background: var(--accent); color: #050b1a; width: 100%; margin-top: 10px; }
+        .patrocinio { background: var(--primary); }
+
+        .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+        .img-card { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+
+        footer { text-align: center; padding: 60px 20px; opacity: 0.4; font-size: 0.8rem; }
+
+        #modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; z-index: 10000; }
+        #modal img { max-width: 90%; max-height: 80%; border: 1px solid var(--accent); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-wrapper"><div class="bg-animation"></div></div>
+    <div id="loader"><div class="loader-core"></div></div>
+
+    <nav>CURRAL EC</nav>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="escudo.png" alt="Escudo Curral EC" class="main-logo">
+            </div>
+            <h1>Curral EC</h1>
+            <p>DISCIPLINA • IDENTIDADE • FUTURO</p>
+        </div>
+    </header>
+
+    <section>
+        <button class="accordion"><i class="fa-solid fa-futbol"></i> Quero ser Atleta</button>
+        <div class="panel card">
+            <p style="margin-bottom: 20px;">Envie seus dados e venha fazer parte da nossa história.</p>
+            <a href="https://wa.me/5521986461979?text=Olá!%20Tenho%20interesse%20em%20ser%20atleta%20do%20Curral%20EC." 
+               class="social-btn recruit" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> ENVIAR CANDIDATURA
+            </a>
+        </div>
+
+        <button class="accordion"><i class="fa-solid fa-circle-info"></i> Nossa História</button>
+        <div class="panel card">
+            <p>O Curral EC é focado no desenvolvimento esportivo e social, unindo competitividade e formação de cidadãos.</p>
+        </div>
+
+        <button class="accordion"><i class="fa-solid fa-images"></i> Galeria</button>
+        <div class="panel">
+            <div class="galeria">
+                <img src="Galeria1.png" class="img-card"><img src="Galeria2.png" class="img-card">
+                <img src="Galeria3.png" class="img-card"><img src="Galeria4.png" class="img-card">
+            </div>
+        </div>
+
+        <button class="accordion"><i class="fa-solid fa-bullhorn"></i> Redes & Contato</button>
+        <div class="panel card">
+            <div class="social-grid">
+                <a href="https://www.instagram.com/curral_ec" class="social-btn insta" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="https://wa.me/5521986461979" class="social-btn whats" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="#" class="social-btn yt" onclick="alert('Canal em breve!')"><i class="fa-brands fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+
+        <button class="accordion"><i class="fa-solid fa-handshake-angle"></i> Patrocinar</button>
+        <div class="panel card">
+            <a href="https://wa.me/5521986461979?text=Desejo%20informações%20sobre%20patrocínio" class="social-btn patrocinio" target="_blank">Falar com a Diretoria</a>
+        </div>
+    </section>
+
+    <div id="modal"><img id="modalImg"></div>
+
+    <footer>© 2026 CURRAL EC</footer>
+
+    <script>
+        window.onload = () => { 
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0'; 
+            setTimeout(() => loader.remove(), 600); 
+        };
+        
+        const acc = document.querySelectorAll('.accordion');
+        acc.forEach(btn => {
+            btn.onclick = function() {
+                const panel = this.nextElementSibling;
+                const isOpen = panel.classList.contains('open');
+                acc.forEach(b => {
+                    b.nextElementSibling.classList.remove('open');
+                    b.nextElementSibling.style.maxHeight = null;
+                });
+                if (!isOpen) {
+                    panel.classList.add('open');
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            }
+        });
+
+        document.querySelectorAll('.img-card').forEach(img => {
+            img.onclick = () => {
+                document.getElementById('modalImg').src = img.src;
+                document.getElementById('modal').style.display = 'flex';
+            }
+        });
+        document.getElementById('modal').onclick = () => document.getElementById('modal').style.display = 'none';
+    </script>
+</body>
+</html>
+
